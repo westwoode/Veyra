@@ -24,9 +24,9 @@ Reference: https://github.com/ymandoesnotexist/educationalassistant
 
 ## 2. Licensing and provenance
 
-The pinned revision contains the [MIT license](https://github.com/ymandoesnotexist/educationalassistant/blob/636966b41bae0a587b2ce41e010b60e8e209ecea/LICENSE), identifying copyright (c) 2026 ymandoesnotexist. MIT permits use, modification and redistribution subject to retaining the original copyright and permission notices in all copies or substantial portions. Preserve the entire upstream license verbatim alongside reused material, retain original author credit and record source paths and commit IDs. Any third-party material must be separately checked. Do not assume the earlier unlicensed historical snapshots were independently redistributable at their original publication dates; confirm authorization for redistributing the full historical branch before pushing it.
+The pinned revision contains the [MIT license](https://github.com/ymandoesnotexist/educationalassistant/blob/636966b41bae0a587b2ce41e010b60e8e209ecea/LICENSE), identifying copyright (c) 2026 ymandoesnotexist. MIT permits use, modification and redistribution subject to retaining the original copyright and permission notices in all copies or substantial portions. Preserve the entire upstream license verbatim alongside reused material, retain original author credit and record source paths and commit IDs. Any third-party material must be separately checked. Do not assume the earlier unlicensed historical snapshots were independently redistributable at their original publication dates. Preserve the reference's exact original history in its separate checkout, not in Veyra's published Git history.
 
-The reference tree has no declared runtime or development package dependencies. This does not establish that all binary artwork or documentation is independently cleared. Do not reuse its icons, example artwork or branding unnecessarily. Veyra's own licensing remains an owner decision. A limited historical pattern scan examined 12 commits and 41 unique blobs (UTF-8 text only), finding no token/private-key-like matches; this is not a conclusive secret scan. Perform a dedicated history-aware secret and third-party rights review before copying full history into a publicly reachable repository.
+The reference tree has no declared runtime or development package dependencies. This does not establish that all binary artwork or documentation is independently cleared. Do not reuse its icons, example artwork or branding unnecessarily. Veyra's own licensing remains an owner decision. A limited historical pattern scan examined 12 commits and 41 unique blobs (UTF-8 text only), finding no token/private-key-like matches; this is not a conclusive secret scan. Perform a dedicated secret and third-party rights review before selectively reusing any code.
 
 ## 3. Reference architecture and reuse assessment
 
@@ -77,30 +77,19 @@ Open http://localhost:8787, select Try sample, then stop the process with Ctrl+C
 
 ## 5. Proposed integration path (not performed)
 
-Do not force-push, replace Veyra's initial commit, squash away upstream history, or edit the original developer's repository. Retain Veyra's existing main and its distinct development history.
+Retain Veyra's existing main and its distinct development history. Keep a separate, pinned upstream clone containing the intact original history, as established in section 4. Do not import archival branches, subtree ancestry, or unrelated historical commits into Veyra's published repository. Never edit the original developer's repository or rewrite its authorship.
 
-After the owner approves the import and historical rights/secret review, use a separate, pinned archival branch in Veyra, preserving upstream commits exactly rather than copying ZIP files. Example commands run from a fresh Veyra clone:
+After the owner approves selective reuse and the applicable rights and secret review, create a Veyra development branch from its own main:
 
 ```bash
 git clone https://github.com/westwoode/Veyra.git
 cd Veyra
 git switch main
 git pull --ff-only origin main
-git remote add upstream https://github.com/ymandoesnotexist/educationalassistant.git
-git fetch upstream main
-git cat-file -t 636966b41bae0a587b2ce41e010b60e8e209ecea
-git branch reference/upstream-636966b 636966b41bae0a587b2ce41e010b60e8e209ecea
-git worktree add --detach ../veyra-reference-baseline reference/upstream-636966b
-(cd ../veyra-reference-baseline && npm test)
+git switch -c feat/approved-reference-adaptation
 ```
 
-If an upstream remote already exists, inspect it with `git remote -v` rather than replacing it. The above commands establish a local historical reference. Only after approval and clearance, push the archival branch to origin (never upstream):
-
-```bash
-git push origin reference/upstream-636966b
-```
-
-In subsequent approved phases, branch from Veyra main, selectively adapt reviewed modules, add the full original license and explicit provenance, test, and open a PR. An unsquashed subtree import is another option if retaining all upstream ancestry within the application history becomes necessary; a direct unrelated-histories merge is not recommended because it introduces the entire single-user app and root conflicts. Neither approach is required just to retain the separate historical reference branch.
+Selectively adapt only approved modules from the separate pinned checkout. Include the complete original license, original copyright, upstream URL, pinned commit SHA, source paths and a description of each adaptation. Verify and test the changes; inspect the author, committer and message metadata before publishing the focused development branch and opening a PR. See [AGENTS.md](../AGENTS.md) for permanent contribution and provenance rules. No code integration has been performed.
 
 ## 6. iPhone external endoscope feasibility — blocker
 
@@ -112,6 +101,14 @@ Evidence:
 - [Apple staff response on iPhone USB-C UVC devices](https://developer.apple.com/forums/thread/776912)
 - [MDN enumerateDevices](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/enumerateDevices)
 - [Apple: install a website as a home-screen web app](https://support.apple.com/en-az/guide/iphone/iphea86e5236/26/ios/26)
+
+### Target device and accessory
+
+- Target: iPhone 17 running iOS 27.2.1.
+- Prospective wired accessory: [Amazon ASIN B0F4QQK5BN](https://www.amazon.com/dp/B0F4QQK5BN), advertised as a dual-lens 1920P semi-rigid smartphone inspection camera (3.5 ft); cable options include USB-C and Lightning according to the owner.
+- A separate user reported successful phone operation. This is preliminary compatibility evidence, not verified Safari/PWA access.
+- The device has not yet arrived for the target-device test. The exact manufacturer, accessory protocol, required companion app and support for browser camera enumeration remain unconfirmed. The Amazon page could not be directly retrieved during research. A third-party listing index confirms the ASIN and general product description, not its protocol or app.
+- Plan under the working assumption that a usable camera feed exists, but keep live PWA integration conditional on the physical test.
 
 The reference merely requests an ideal rear-facing camera via getUserMedia. It does not enumerate camera sources, select an external device by deviceId or implement an endoscope protocol. Existing PWA installability does not establish endoscope compatibility.
 
@@ -125,6 +122,20 @@ The reference merely requests an ideal rear-facing camera via getUserMedia. It d
 6. If direct capture fails, assess authorized camera-app photo export/import as a still-image fallback, a supported iPad/desktop source, or a documented vendor-supported network bridge. Never assume a companion app's video feed can be accessed by Safari. Do not bypass accessory protections.
 
 **Pass:** confirmed real external source, usable printed study material capture, reliable reconnect, and installed-PWA behavior. A still-photo import is a partial alternative, not a pass for direct live external camera integration. No physical test has yet been performed or passed.
+
+### Distribution options
+
+| Option | Distribution cost/constraint | Assessment |
+|---|---|---|
+| Safari home-screen PWA | No Apple Developer Program membership required; hosting costs still depend on chosen infrastructure | Preferred for simple invitation-based installation |
+| Native Xcode Personal Team | Free on-device personal testing, profiles expire after seven days | Viable for a private technical prototype; not suitable as routine distribution to nontechnical users |
+| AltStore Classic personal sideload | Requires a computer/AltServer and recurring seven-day refresh with free accounts; tool support must be verified | Not preferred for nontechnical friends |
+| TestFlight, App Store, unlisted or ad hoc native app | Apple Developer Program membership, normally USD 99 annually | Not permitted without owner approval of cost |
+| Alternative native distribution | Regional eligibility and Apple authorization/membership requirements | Not a general zero-cost US distribution route |
+
+Sources: [Apple Developer enrollment and pricing](https://developer.apple.com/help/account/membership/program-enrollment/), [Personal Team testing limitations](https://developer.apple.com/help/account/basics/about-your-developer-account), [AltStore Classic refresh](https://faq.altstore.io/altstore-classic/your-altstore), [Apple distribution regions](https://developer.apple.com/documentation/marketplacekit/participating-in-alternative-distribution-for-specific-regions), [iOS 27 home-screen web app](https://support.apple.com/en-ie/guide/iphone/iphea86e5236/27/ios/27).
+
+Building a native wrapper around a web app does not automatically add accessory access or remove signing/distribution requirements. If the wired endoscope works only in its vendor app, first validate photo export/import as an authorized still-image fallback; no direct live feed is assumed. No hosting, membership or paid resource has been created.
 
 ## 7. Architecture/security release blockers
 
@@ -147,7 +158,7 @@ The reference is a useful prototype but not a deployable Veyra multi-user servic
 | Pinned reference tree, history and license | Verified |
 | Reuse/security gap analysis | Documented |
 | Independently reproducible test/demo baseline | Verified (12/12 tests, HTTP smoke) |
-| Historical import clearance and integration decision | Pending owner review |
+| Selective reuse clearance and integration decision | Pending review; keep upstream history separate |
 | Exact endoscope/iPhone compatibility | Pending physical device validation |
 | Provider list, security model, hosting, product/visual specifications | Pending approved Complete Project Blueprint |
 | Production UI or feature development | Not started |
