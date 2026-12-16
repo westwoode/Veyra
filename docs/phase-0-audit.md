@@ -106,7 +106,7 @@ Evidence:
 
 - Target: iPhone 17 running iOS 27.2.1.
 - Prospective wired accessory: [Amazon ASIN B0F4QQK5BN](https://www.amazon.com/dp/B0F4QQK5BN), advertised as a dual-lens 1920P semi-rigid smartphone inspection camera (3.5 ft); cable options include USB-C and Lightning according to the owner.
-- A separate user reported successful phone operation. This is preliminary compatibility evidence, not verified Safari/PWA access.
+- A separate user reported successful phone operation using the reference Page Reader project (ymandoesnotexist/educationalassistant). This is stronger preliminary evidence for a PWA-compatible capture path, but the exact phone, browser/install mode, accessory hardware, whether the actual external feed was visible, and whether a photo upload was used remain unverified. The report is not a completed hardware acceptance test.
 - The device has not yet arrived for the target-device test. The exact manufacturer, accessory protocol, required companion app and support for browser camera enumeration remain unconfirmed. The Amazon page could not be directly retrieved during research. A third-party listing index confirms the ASIN and general product description, not its protocol or app.
 - Plan under the working assumption that a usable camera feed exists, but keep live PWA integration conditional on the physical test.
 
